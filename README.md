@@ -137,6 +137,20 @@ AdaptiveScaffold(
   body: YourContent(),
 )
 ```
+
+**Disable Tab Bar Minimization:**
+```dart
+AdaptiveScaffold(
+  bottomNavigationBar: AdaptiveBottomNavigationBar(
+    useNativeBottomBar: true,
+    items: [...],
+    selectedIndex: 0,
+    onTap: (index) {},
+    disableMinimize: true, // Keep tab bar always expanded, never minimize on scroll
+  ),
+  body: YourContent(),
+)
+```
 **No AppBar or Bottom Navigation:**
 ```dart
 // If appBar and bottomNavigationBar are null, neither will be shown

@@ -25,6 +25,7 @@ class AdaptiveBottomNavigationBar {
     this.bottomNavigationBar,
     this.selectedItemColor,
     this.unselectedItemColor,
+    this.disableMinimize = false,
   });
 
   /// Navigation items for bottom navigation bar
@@ -88,6 +89,15 @@ class AdaptiveBottomNavigationBar {
   /// If null, uses platform defaults.
   final Color? unselectedItemColor;
 
+  /// If true, the native iOS 26 bottom bar will **not** minimize on scroll.
+  ///
+  /// When true, the tab bar will remain fully expanded regardless of scroll position.
+  /// This overrides the [AdaptiveScaffold.minimizeBehavior] setting.
+  ///
+  /// Only applies to iOS 26+ with [useNativeBottomBar] set to true.
+  /// Ignored on other platforms or when [useNativeBottomBar] is false.
+  final bool disableMinimize;
+
   /// Creates a copy of this bottom navigation bar with the given fields replaced
   AdaptiveBottomNavigationBar copyWith({
     List<AdaptiveNavigationDestination>? items,
@@ -98,6 +108,7 @@ class AdaptiveBottomNavigationBar {
     Widget? bottomNavigationBar,
     Color? selectedItemColor,
     Color? unselectedItemColor,
+    bool? disableMinimize,
   }) {
     return AdaptiveBottomNavigationBar(
       items: items ?? this.items,
@@ -108,6 +119,7 @@ class AdaptiveBottomNavigationBar {
       bottomNavigationBar: bottomNavigationBar ?? this.bottomNavigationBar,
       selectedItemColor: selectedItemColor ?? this.selectedItemColor,
       unselectedItemColor: unselectedItemColor ?? this.unselectedItemColor,
+      disableMinimize: disableMinimize ?? this.disableMinimize,
     );
   }
 }

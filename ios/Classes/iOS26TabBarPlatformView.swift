@@ -239,11 +239,22 @@ class iOS26TabBarPlatformView: NSObject, FlutterPlatformView, UITabBarDelegate {
         // However, since we're using a standalone UITabBar in a platform view,
         // we need to implement custom minimize behavior
         //
-        // The minimize behavior should be controlled at the Flutter level
+        // The minimize behavior is controlled at the Flutter level
         // by adjusting the tab bar's height/visibility based on scroll events
         //
         // This method stores the behavior preference for future use
-        // The actual minimization animation should be handled by Flutter
+        // The actual minimization animation is handled by Flutter
+        //
+        // When minimizeBehavior is 0 (never), the tab bar will not minimize
+        // This is handled in Flutter's _MinimizableTabBarState.handleScrollNotification
+        if #available(iOS 26.0, *) {
+            // Store the behavior for potential future native implementation
+            // Currently, minimize behavior is fully handled in Flutter
+            if self.minimizeBehavior == 0 {
+                // TabBarMinimizeBehavior.never - no native action needed
+                // Flutter will prevent minimization
+            }
+        }
     }
 
     private func handleMethodCall(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

@@ -253,12 +253,17 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
 
         // iOS 26+ with useNativeBottomBar=true -> Use native tab bar
         if (PlatformInfo.isIOS26OrHigher() && useNativeBottomBar) {
+          // Use disableMinimize from bottomNavigationBar if set, otherwise use scaffold's minimizeBehavior
+          final effectiveMinimizeBehavior = widget.bottomNavigationBar!.disableMinimize
+              ? TabBarMinimizeBehavior.never
+              : widget.minimizeBehavior;
+          
           tabBar = _MinimizableTabBar(
             key: _tabBarKey,
             selectedIndex: widget.bottomNavigationBar!.selectedIndex!,
             onTap: widget.bottomNavigationBar!.onTap!,
             destinations: widget.bottomNavigationBar!.items!,
-            minimizeBehavior: widget.minimizeBehavior,
+            minimizeBehavior: effectiveMinimizeBehavior,
             enableBlur: widget.enableBlur,
             selectedItemColor: widget.bottomNavigationBar!.selectedItemColor,
             unselectedItemColor:
