@@ -247,9 +247,19 @@ class iOS26PopupMenuButtonView: NSObject, FlutterPlatformView {
             case "borderedProminent": config = .borderedProminent()
             case "filled": config = .filled()
             case "glass":
-                if #available(iOS 26.0, *) { config = .glass() } else { config = .tinted() }
+                // Fallback: tinted style with visual effect
+                // Note: .glass() API doesn't exist in current iOS SDK
+                config = .tinted()
+                if #available(iOS 15.0, *) {
+                    config.background.visualEffect = UIBlurEffect(style: .systemUltraThinMaterial)
+                }
             case "prominentGlass":
-                if #available(iOS 26.0, *) { config = .prominentGlass() } else { config = .tinted() }
+                // Fallback: tinted style with visual effect
+                // Note: .prominentGlass() API doesn't exist in current iOS SDK
+                config = .tinted()
+                if #available(iOS 15.0, *) {
+                    config.background.visualEffect = UIBlurEffect(style: .systemMaterial)
+                }
             default:
                 config = .plain()
             }

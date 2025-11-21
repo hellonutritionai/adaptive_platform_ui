@@ -166,19 +166,17 @@ class iOS26ButtonView: NSObject, FlutterPlatformView {
             case "plain":
                 config = .plain()
             case "glass":
-                if #available(iOS 26.0, *) {
-                    config = .glass()
-                } else {
-                    // Fallback: plain style with background material
-                    config = .plain()
+                // Fallback: plain style with background material
+                // Note: .glass() API doesn't exist in current iOS SDK
+                config = .plain()
+                if #available(iOS 15.0, *) {
                     config.background.visualEffect = UIBlurEffect(style: .systemUltraThinMaterial)
                 }
             case "prominentGlass":
-                if #available(iOS 26.0, *) {
-                    config = .prominentGlass()
-                } else {
-                    // Fallback: tinted style with thicker material
-                    config = .tinted()
+                // Fallback: tinted style with thicker material
+                // Note: .prominentGlass() API doesn't exist in current iOS SDK
+                config = .tinted()
+                if #available(iOS 15.0, *) {
                     config.background.visualEffect = UIBlurEffect(style: .systemMaterial)
                 }
             default:
