@@ -118,6 +118,7 @@ class _IOS26ScaffoldLegacyState extends State<IOS26ScaffoldLegacy>
 
     // Wrap everything in Material to ensure proper layer ordering during transitions
     return CupertinoPageScaffold(
+      resizeToAvoidBottomInset: false,
       child: NotificationListener<ScrollNotification>(
         onNotification: _handleScrollNotification,
         child: Stack(
